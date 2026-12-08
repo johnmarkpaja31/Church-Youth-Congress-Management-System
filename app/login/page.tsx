@@ -1,0 +1,1 @@
+import {redirect} from "next/navigation";import {readSession} from "@/lib/session";import LoginForm from "./ui";export default async function Login(){if(await readSession())redirect("/dashboard");return <LoginForm/>;}

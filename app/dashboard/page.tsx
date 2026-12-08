@@ -1,0 +1,1 @@
+import {redirect} from "next/navigation";import {readSession} from "@/lib/session";import Dashboard from "./ui";export default async function Page(){const u=await readSession();if(!u)redirect("/login");return <Dashboard/>;}

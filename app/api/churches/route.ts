@@ -1,0 +1,2 @@
+import {NextResponse} from "next/server";import {readSession} from "@/lib/session";import {sql} from "@/lib/db";
+export async function GET(){const u=await readSession();if(!u)return NextResponse.json({message:"Unauthorized"},{status:401});if(u.role!=="main_admin")return NextResponse.json({message:"Admin only"},{status:403});const r=await sql("SELECT id,name,church_type,pastor_name,registration_status,is_active,created_at FROM churches ORDER BY church_type,name");return NextResponse.json({churches:r.rows});}
